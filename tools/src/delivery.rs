@@ -237,16 +237,26 @@ fn qualified(
                 .starts_with(publication_prefix)
         })
         .collect();
-    if qualification.is_empty() {
-        return Err("CI qualification jobs missing".into());
+    if !qualification
+        .iter()
+        .any(|job| job["name"] == "check / full check" && job["conclusion"] == "success")
+    {
+        return Err("successful full check missing from CI qualification".into());
     }
     for job in qualification {
-        // On a dev push the reusable call is skipped before its jobs expand.
-        // Keep the original identity for recovery of published qualification runs.
+        // Public dev pushes run the full check as one job. GitHub still lists
+        // the disabled registry, split-check and pull-request jobs.
         let expected_skip = job["conclusion"] == "skipped"
             && matches!(
                 job["name"].as_str(),
-                Some("check / merge stops" | "check / merge-stops")
+                Some(
+                    "check / technology registry"
+                        | "check / plan the full check"
+                        | "check / joined parts"
+                        | "check / needs.plan.outputs.split == 'true' && 'full check' || 'joined parts'"
+                        | "check / merge stops"
+                        | "check / merge-stops"
+                )
             );
         if job["status"] != "completed" || !(job["conclusion"] == "success" || expected_skip) {
             return Err(format!("qualification job did not pass: {}", job["name"]).into());
@@ -858,11 +868,24 @@ mod tests {
             json!({"name":"Daemon (windows-2025)","status":"completed","conclusion":"success"}),
             json!({"name":"check / merge stops","status":"completed","conclusion":"skipped"}),
             json!({"name":"Release / Publish verified artifacts","status":"in_progress","conclusion":null}),
+            json!({"name":"check / full check","status":"completed","conclusion":"success"}),
         ];
         assert!(qualified(&run, &jobs, &config, &sha, "Release / ").is_ok());
         let mut extracted = jobs.clone();
         extracted[1]["name"] = json!("check / merge-stops");
         assert!(qualified(&run, &extracted, &config, &sha, "Release / ").is_ok());
+        for name in [
+            "check / technology registry",
+            "check / plan the full check",
+            "check / joined parts",
+            "check / needs.plan.outputs.split == 'true' && 'full check' || 'joined parts'",
+        ] {
+            extracted.push(json!({"name":name,"status":"completed","conclusion":"skipped"}));
+        }
+        assert!(qualified(&run, &extracted, &config, &sha, "Release / ").is_ok());
+        let mut missing_full_check = extracted.clone();
+        missing_full_check.retain(|job| job["name"] != "check / full check");
+        assert!(qualified(&run, &missing_full_check, &config, &sha, "Release / ").is_err());
         for name in [
             "check / merge-stops / merge stops",
             "check / another skipped job",
