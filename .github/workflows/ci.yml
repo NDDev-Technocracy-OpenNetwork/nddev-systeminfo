@@ -15,12 +15,13 @@ concurrency:
 
 jobs:
   check:
-    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@404d519889f75852a85add50a621c088abc8040d # v0.6.192
     permissions:
       contents: read
     with:
+      mode: public-hosted
       setup: true
-      rust-version: 1.100.0
+      toolchains: rust
       rust-components: clippy,rustfmt
 
   daemon:
@@ -34,9 +35,9 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
-          rust-version: 1.100.0
+          toolchains: rust
           rust-components: clippy,rustfmt
       - name: Select verified native Swift
         if: runner.os == 'macOS'
@@ -81,7 +82,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -100,9 +101,9 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
-          rust-version: 1.100.0
+          toolchains: rust
           rust-components: clippy,rustfmt
       - name: Select verified native Swift
         timeout-minutes: 12
@@ -134,7 +135,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -153,12 +154,10 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
-          rust-version: 1.100.0
+          toolchains: rust,python,uv
           rust-components: clippy,rustfmt
-          python-version: '3.15.2'
-          uv-version: '0.13.10'
       - name: Run the test suite
         shell: bash
         run: PYTHONPATH=python/src uv run --no-project --with pytest==9.2.0 pytest python/tests
@@ -175,7 +174,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -190,9 +189,9 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
-          rust-version: 1.100.0
+          toolchains: rust
           rust-components: clippy,rustfmt
       - run: sudo apt-get update && sudo apt-get install --no-install-recommends -y dpkg-dev apt-utils libglib2.0-bin init-system-helpers dbus-user-session
       - run: cargo run --locked --package systeminfo-tools -- deb-test
@@ -206,7 +205,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -221,9 +220,9 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
-          rust-version: 1.100.0
+          toolchains: rust
           rust-components: clippy,rustfmt
       - run: sudo apt-get update && sudo apt-get install --no-install-recommends -y gnome-shell gnome-shell-extension-prefs gjs dbus-x11 libglib2.0-bin gir1.2-atspi-2.0 at-spi2-core librsvg2-common libgl1-mesa-dri libegl-mesa0 adwaita-icon-theme fonts-noto-core fonts-noto-cjk
       - name: Native protocol and async client checks
@@ -246,7 +245,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@440f9dc8fd53e33db181fd1f1ef593202b7749d1 # v0.6.188
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@404d519889f75852a85add50a621c088abc8040d # v0.6.192
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
