@@ -175,8 +175,18 @@ fn cli_analysis_returns_a_bounded_view_of_the_real_provider() {
     let provider = Provider::with_clients(3);
     let mut client =
         Client::connect_recording(&provider.socket, 0, Duration::from_secs(5)).unwrap();
-    for _ in 0..3 {
-        client.next_sample().unwrap();
+    // CPU usage needs a usable counter delta, not merely a delivered frame.
+    // Slow providers can initially deliver frames without this metric.
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let mut usable_samples = 0;
+    while usable_samples < 2 {
+        assert!(
+            Instant::now() < deadline,
+            "second CPU sample deadline exceeded"
+        );
+        if client.next_sample().unwrap().cpu.usage.is_some() {
+            usable_samples += 1;
+        }
     }
     let out = provider.directory.join("analysis.json");
     let log = provider.directory.join("analysis.log");
