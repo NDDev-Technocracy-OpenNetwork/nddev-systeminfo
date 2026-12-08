@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, TypedDict
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 MAX_LINE = 4096
 
 
