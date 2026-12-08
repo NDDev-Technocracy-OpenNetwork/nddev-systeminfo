@@ -19,4 +19,4 @@ wildcards = "deny"
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = ["https://github.com/NDDev-Technocracy-OpenNetwork/nddev-opennetwork-design-system"]
+allow-git = ["https://github.com/NDDev-Technocracy-Design/nddev-opennetwork-design"]

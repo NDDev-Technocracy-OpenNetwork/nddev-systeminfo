@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
     permissions:
       contents: read
     with:
@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           toolchains: rust
           rust-components: clippy,rustfmt
@@ -82,7 +82,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -101,7 +101,7 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           toolchains: rust
           rust-components: clippy,rustfmt
@@ -135,7 +135,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -154,7 +154,7 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           toolchains: rust,python,uv
           rust-components: clippy,rustfmt
@@ -174,7 +174,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -189,7 +189,7 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           toolchains: rust
           rust-components: clippy,rustfmt
@@ -205,7 +205,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}
@@ -220,7 +220,7 @@ jobs:
     steps:
       - name: Prepare native execution
         id: prepare
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/prepare@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           toolchains: rust
           rust-components: clippy,rustfmt
@@ -245,7 +245,7 @@ jobs:
 
       - name: Complete native execution
         if: always()
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@f272adf2bcfb08249926367317241470982f841b # v0.6.203
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/complete@c698d585e499572ed6573aefa970b951b5548169 # v0.6.213
         with:
           status: ${{ job.status }}
           project-outcome: ${{ steps.prepare.outcome == 'failure' && 'success' || job.status }}

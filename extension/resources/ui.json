@@ -634,7 +634,7 @@
   "source": {
     "license": "Apache-2.0",
     "release": "v0.0.1-alpha.9",
-    "repository": "https://github.com/NDDev-Technocracy-OpenNetwork/nddev-opennetwork-design-system",
+    "repository": "https://github.com/NDDev-Technocracy-Design/nddev-opennetwork-design",
     "revision": "dbdf11b27fc6245b7942ad3e271f171602fce931"
   },
   "themes": {
@@ -707,6 +707,6 @@
       "line_height": 1.75
     }
   },
-  "version": "0.3.33",
+  "version": "0.4.0",
   "website": "https://nddev.ai/opennetwork"
 }

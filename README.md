@@ -15,7 +15,7 @@ It works without an NDS installation, account or credentials.
 The interface supports English, Russian, Kazakh, Arabic and Chinese, RTL, four
 OpenNetwork themes and OS accessibility preferences. Native controls retain
 platform appearance. Shared brand geometry, colors and metrics come from the
-public Apache-2.0 [OpenNetwork design system](https://github.com/NDDev-Technocracy-OpenNetwork/nddev-opennetwork-design-system).
+public Apache-2.0 [OpenNetwork design system](https://github.com/NDDev-Technocracy-Design/nddev-opennetwork-design).
 
 CPU, memory, swap, GPU, temperatures, disk and network rates use the same
 [versioned local contract](docs/protocol.md). Unavailable readings are `null`;

@@ -323,11 +323,11 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 [[package]]
 name = "nddev-opennetwork-design-tokens"
 version = "0.0.1-alpha.9"
-source = "git+https://github.com/NDDev-Technocracy-OpenNetwork/nddev-opennetwork-design-system?rev=dbdf11b27fc6245b7942ad3e271f171602fce931#dbdf11b27fc6245b7942ad3e271f171602fce931"
+source = "git+https://github.com/NDDev-Technocracy-Design/nddev-opennetwork-design?rev=dbdf11b27fc6245b7942ad3e271f171602fce931#dbdf11b27fc6245b7942ad3e271f171602fce931"
 
 [[package]]
 name = "nddev-systeminfo"
-version = "0.3.33"
+version = "0.4.0"
 dependencies = [
  "nddev-opennetwork-design-tokens",
  "nddev-systeminfo-contract",
@@ -344,7 +344,7 @@ dependencies = [
 
 [[package]]
 name = "nddev-systeminfo-contract"
-version = "0.3.33"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -353,7 +353,7 @@ dependencies = [
 
 [[package]]
 name = "nddev-systeminfo-native"
-version = "0.3.33"
+version = "0.4.0"
 dependencies = [
  "core-foundation-sys",
  "libc",
@@ -619,7 +619,7 @@ dependencies = [
 
 [[package]]
 name = "systeminfo-tools"
-version = "0.3.33"
+version = "0.4.0"
 dependencies = [
  "cfb",
  "msi",
